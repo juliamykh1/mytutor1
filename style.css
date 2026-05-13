@@ -278,3 +278,64 @@ html {
   background-color: #f1c40f;
   color: #2c3e50;
 }
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 0;
+}
+
+.hero-text {
+    flex: 1; /* Текст займає половину місця */
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.benefits h3 {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+.benefits ul {
+    list-style: none;
+    padding: 0;
+}
+
+.benefits li {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.btn-main {
+    display: inline-block;
+    background: #2c3e50;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    background: #34495e;
+    transform: translateY(-2px);
+}
+
+/* Для мобільних пристроїв: картинка стане під текстом */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
