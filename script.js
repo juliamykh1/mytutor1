@@ -98,3 +98,32 @@ if (orderForm) {
 
 // Запуск при завантаженні
 document.addEventListener('DOMContentLoaded', () => loadCourses('all'));
+const nameInput = document.querySelector('input[placeholder="Тільки літери"]');
+
+if (nameInput) {
+    nameInput.addEventListener('input', function() {
+        // Видаляємо всі цифри за допомогою регулярного виразу
+        this.value = this.value.replace(/[0-9]/g, '');
+        
+        // Можна також додати візуальну підказку
+        if (/\d/.test(this.value)) {
+            this.style.borderColor = "red";
+        } else {
+            this.style.borderColor = "";
+        }
+    });
+}
+orderForm.addEventListener('submit', function(event) {
+    const nameValue = document.getElementById('userName').value;
+    
+    // Регулярний вираз: перевіряємо, чи є в рядку хоча б одна цифра
+    const hasNumber = /\d/.get(nameValue);
+
+    if (hasNumber) {
+        event.preventDefault(); // Зупиняємо відправку
+        alert("Помилка: Ім'я не може містити цифри!");
+        return;
+    }
+    
+    // Далі ваш код відправки ЛР5...
+});
